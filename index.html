@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meadow Walk">
+<meta name="theme-color" content="#1a3a22">
+<title>Meadow Walk</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACxklEQVR42u3dIU4DURAG4B4AgUCgSA/QVFURQlAcANU0iJ4ASTYoDlCFqERzBk7DUXCkakLYfbz3Zr/kt01n+n9qs5kuHt/vgty+bqrEVC1MtVCDqeAwFRymgsNUcJgKDjjgUAMcaoBDDelx1Frp/lAq6p8qcMABBxxwwAEHHHDAAQcccMABBxxwwAFHqfprfa/64YADDjjggAMOOOCAAw444IADDjjggAOOaXCsn1bJ4uXk08ABBxxwwAEHHHDAAQcccMABBxxwwAHH3HGMWUn9vT+YhwMOOOCAAw444IADDjjggAMOOOCAA478OGqtpP72p4IDDjjggAMOOOCAAw444IADDjjggAMO/9RUZ6X9zTKI+pNfMIYDDjjggAMOOOCAAw444IADDjjggAOOBDjGrFQOh/rhgAMOOOCAAw444IADDjjggAMOOOCAA45pcJRbaQyOeKrN8qJQ8qGEAw444IADDjjggAMOOOCAAw444IADjrnj6HGlcvWXo9Pmg3k44IADDjjggAMOOOCAAw444IADDjjgyI9jbi/cfn0MhZLvt4IDDjjggAMOOOCAAw444IADDjjggAOO/DjmdnTg8vwsSFx//NlyMx+Pb0G6vM8BBxxwwAEHHHDAAQcccMABBxxwwAEHHOlxtPlg/vPloVDGTDUMz38OHHDAAQcccMABBxxwwAEHHHDAAQcccMBRB0eb9R+26waz222D1MLR5QVjOOCAAw444IADDjjggAMOOOCAAw444Pg3HD0eaGgTR48vcsMBBxxwwAEHHHDAAQcccMABBxxwwAFHfhyO1P7+0KwLxnDAAQcccMABBxxwwAEHHHDAAQcccMCRDUe+leLsr6+CxFPFn833W8EBBxxwwAEHHHDAAQcccMABBxxwwAEHHNkONJgKDlPBYSo4TAUHHHCoAQ41wKEGONQAhxpM9ZNvgpIkizq9H2QAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACxklEQVR42u3dIU4DURAG4B4AgUCgSA/QVFURQlAcANU0iJ4ASTYoDlCFqERzBk7DUXCkakLYfbz3Zr/kt01n+n9qs5kuHt/vgty+bqrEVC1MtVCDqeAwFRymgsNUcJgKDjjgUAMcaoBDDelx1Frp/lAq6p8qcMABBxxwwAEHHHDAAQcccMABBxxwwAFHqfprfa/64YADDjjggAMOOOCAAw444IADDjjggAOOaXCsn1bJ4uXk08ABBxxwwAEHHHDAAQcccMABBxxwwAHH3HGMWUn9vT+YhwMOOOCAAw444IADDjjggAMOOOCAA478OGqtpP72p4IDDjjggAMOOOCAAw444IADDjjggAMO/9RUZ6X9zTKI+pNfMIYDDjjggAMOOOCAAw444IADDjjggAOOBDjGrFQOh/rhgAMOOOCAAw444IADDjjggAMOOOCAA45pcJRbaQyOeKrN8qJQ8qGEAw444IADDjjggAMOOOCAAw444IADjrnj6HGlcvWXo9Pmg3k44IADDjjggAMOOOCAAw444IADDjjgyI9jbi/cfn0MhZLvt4IDDjjggAMOOOCAAw444IADDjjggAOO/DjmdnTg8vwsSFx//NlyMx+Pb0G6vM8BBxxwwAEHHHDAAQcccMABBxxwwAEHHOlxtPlg/vPloVDGTDUMz38OHHDAAQcccMABBxxwwAEHHHDAAQcccMBRB0eb9R+26waz222D1MLR5QVjOOCAAw444IADDjjggAMOOOCAAw444Pg3HD0eaGgTR48vcsMBBxxwwAEHHHDAAQcccMABBxxwwAFHfhyO1P7+0KwLxnDAAQcccMABBxxwwAEHHHDAAQcccMCRDUe+leLsr6+CxFPFn833W8EBBxxwwAEHHHDAAQcccMABBxxwwAEHHNkONJgKDlPBYSo4TAUHHHCoAQ41wKEGONQAhxpM9ZNvgpIkizq9H2QAAAAASUVORK5CYII=">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; position: fixed; inset: 0;
+    background: #1a3a22; color: #f4efe4;
+    touch-action: none; overscroll-behavior: none;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-text-size-adjust: 100%;
+  }
+  canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    touch-action: none;
+  }
+  #pad {
+    position: fixed;
+    left: calc(18px + env(safe-area-inset-left));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: 32mm; height: 32mm;
+    border-radius: 50%;
+    background: rgba(12, 24, 16, 0.42);
+    border: 2px solid rgba(244, 239, 228, 0.35);
+    touch-action: none;
+    z-index: 2;
+  }
+  #knob {
+    position: absolute; left: 50%; top: 50%;
+    width: 14mm; height: 14mm; margin: -7mm 0 0 -7mm;
+    border-radius: 50%;
+    background: rgba(244, 239, 228, 0.78);
+    border: 2px solid rgba(40, 28, 18, 0.45);
+    pointer-events: none;
+  }
+  #hint {
+    position: fixed;
+    left: env(safe-area-inset-left); right: env(safe-area-inset-right);
+    top: calc(10px + env(safe-area-inset-top));
+    text-align: center; font: 12px/1.3 ui-monospace, monospace;
+    color: rgba(244, 239, 228, 0.72); pointer-events: none; z-index: 1;
+    padding: 0 12px;
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="pad"><div id="knob"></div></div>
+<div id="hint">Drag the stick or use WASD</div>
+<script>
+(() => {
+  const TILE = 16;
+  const MAP_W = 48, MAP_H = 36;
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const pad = document.getElementById("pad");
+  const knob = document.getElementById("knob");
+  const keys = new Set();
+  let joyX = 0, joyY = 0, stickId = null;
+  let scale = 2, viewW = 160, viewH = 240, dpr = 1;
+  let last = performance.now();
+  let hintUntil = performance.now() + 4000;
+
+  const pal = {
+    g0: "#4e9a3e", g1: "#57a646", g2: "#3f8634", g3: "#6bb854",
+    dirt: "#8a6236", flower: "#f0d56a", petal: "#e07a62",
+    leaf: "#2f8a38", leaf2: "#49a848", leaf3: "#1f642c", leaf4: "#6cbc58",
+    bark: "#8a542c", bark2: "#5c341c",
+    rock: "#9a968c", rock2: "#c8c2b6", rock3: "#6a665e",
+    out: "#1c140e", hair: "#3a2416", hair2: "#5a3820",
+    skin: "#e2b184", skin2: "#c48958", fur: "#8d5a32", fur2: "#c49658", fur3: "#5c381c",
+    dino: "#3f8f4e", dino2: "#2a6436", belly: "#d5de8a", claw: "#2a2016", eye: "#f4efe0"
+  };
+
+  function rng(seed) {
+    let s = seed >>> 0;
+    return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+
+  const solid = new Uint8Array(MAP_W * MAP_H);
+  const deco = new Uint8Array(MAP_W * MAP_H);
+  const props = [];
+  const rand = rng(20261219);
+
+  function idx(x, y) { return y * MAP_W + x; }
+  function inMap(tx, ty) { return tx >= 0 && ty >= 0 && tx < MAP_W && ty < MAP_H; }
+
+  for (let y = 0; y < MAP_H; y++) {
+    for (let x = 0; x < MAP_W; x++) {
+      deco[idx(x, y)] = (rand() * 4) | 0;
+    }
+  }
+
+  const spawnTX = (MAP_W / 2) | 0, spawnTY = (MAP_H / 2) | 0;
+  function nearSpawn(x, y) {
+    return Math.abs(x - spawnTX) < 3 && Math.abs(y - spawnTY) < 3;
+  }
+  function occupied(x, y) { return solid[idx(x, y)]; }
+
+  function tryProp(kind) {
+    for (let n = 0; n < 40; n++) {
+      const x = 1 + ((rand() * (MAP_W - 2)) | 0);
+      const y = 2 + ((rand() * (MAP_H - 3)) | 0);
+      if (nearSpawn(x, y) || occupied(x, y)) continue;
+      if (kind === "tree" && y < 2) continue;
+      let close = false;
+      for (const p of props) {
+        if (Math.abs(p.tx - x) + Math.abs(p.ty - y) < 2) { close = true; break; }
+      }
+      if (close) continue;
+      solid[idx(x, y)] = 1;
+      props.push({ kind, tx: x, ty: y });
+      return;
+    }
+  }
+  for (let i = 0; i < 28; i++) tryProp("tree");
+  for (let i = 0; i < 18; i++) tryProp("rock");
+
+  const player = { x: spawnTX * TILE + 8, y: spawnTY * TILE + 10, dir: 0, anim: 0, moving: false };
+  function freeSpot(tx, ty) {
+    for (let rad = 0; rad < 8; rad++) {
+      for (let y = ty - rad; y <= ty + rad; y++) {
+        for (let x = tx - rad; x <= tx + rad; x++) {
+          if (inMap(x, y) && !solid[idx(x, y)]) return { x: x * TILE + 8, y: y * TILE + 10 };
+        }
+      }
+    }
+    return { x: tx * TILE + 8, y: ty * TILE + 10 };
+  }
+  const dinoStart = freeSpot(spawnTX + 4, spawnTY + 2);
+  const dino = {
+    x: dinoStart.x, y: dinoStart.y,
+    vx: 0, vy: 0, dir: 2, anim: 0, moving: false, timer: 0.4
+  };
+
+  function blocked(x, y, hw, hh) {
+    const x0 = Math.floor((x - hw) / TILE), x1 = Math.floor((x + hw - 0.01) / TILE);
+    const y0 = Math.floor((y - hh) / TILE), y1 = Math.floor((y + hh - 0.01) / TILE);
+    if (x - hw < 0 || y - hh < 0 || x + hw > MAP_W * TILE || y + hh > MAP_H * TILE) return true;
+    for (let ty = y0; ty <= y1; ty++) {
+      for (let tx = x0; tx <= x1; tx++) {
+        if (inMap(tx, ty) && solid[idx(tx, ty)]) {
+          const l = tx * TILE, t = ty * TILE, r = l + TILE, b = t + TILE;
+          if (x + hw > l + 2 && x - hw < r - 2 && y + hh > t + 3 && y - hh < b - 1) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function moveBody(body, dx, dy, hw, hh) {
+    if (dx) {
+      const nx = body.x + dx;
+      if (!blocked(nx, body.y, hw, hh)) body.x = nx;
+    }
+    if (dy) {
+      const ny = body.y + dy;
+      if (!blocked(body.x, ny, hw, hh)) body.y = ny;
+    }
+  }
+
+  function px(g, x, y, c, w, h) {
+    g.fillStyle = c;
+    g.fillRect(x, y, w || 1, h || 1);
+  }
+
+  function makeCanvas(w, h) {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    return c;
+  }
+
+  const grass = [];
+  for (let v = 0; v < 4; v++) {
+    const c = makeCanvas(TILE, TILE), g = c.getContext("2d");
+    px(g, 0, 0, pal.g0, TILE, TILE);
+    const tufts = [[1, 2], [6, 1], [11, 4], [3, 7], [8, 9], [13, 8], [2, 12], [7, 13], [12, 14], [4, 4]];
+    for (let i = 0; i < tufts.length; i++) {
+      const [sx, sy] = tufts[(i + v * 2) % tufts.length];
+      px(g, sx, sy, pal.g2);
+      px(g, sx, sy - 1 < 0 ? 0 : sy - 1, pal.g3);
+    }
+    if (v === 1) { px(g, 10, 5, pal.g1, 3, 2); px(g, 11, 4, pal.flower); px(g, 10, 4, pal.petal); }
+    if (v === 2) { px(g, 4, 11, pal.g1, 4, 2); px(g, 5, 10, pal.g3); }
+    if (v === 3) { px(g, 8, 8, pal.dirt); px(g, 9, 8, pal.dirt); px(g, 2, 6, pal.g3); }
+    grass.push(c);
+  }
+
+  function blit(g, x, y, rows, colors) {
+    for (let j = 0; j < rows.length; j++) {
+      const row = rows[j];
+      for (let i = 0; i < row.length; i++) {
+        const c = colors[row[i]];
+        if (c) px(g, x + i, y + j, c);
+      }
+    }
+  }
+
+  const treePix = [
+    "......4444......",
+    "....44222244....",
+    "...4222222224...",
+    "..422211112224..",
+    ".42211111112224.",
+    ".42111133111224.",
+    "4221113333111224",
+    "4211133333311124",
+    ".42113333331124.",
+    "..421333333124..",
+    "...4333333334...",
+    "....44bbbb44....",
+    "......bBBb......",
+    "......bBBb......",
+    "......bBBb......",
+    ".....bbBBbb.....",
+    ".....bBBBBb....."
+  ];
+  const treeColors = { "1": pal.leaf, "2": pal.leaf2, "3": pal.leaf3, "4": pal.leaf4, b: pal.bark2, B: pal.bark };
+
+  function drawTree(g, x, y) {
+    blit(g, x, y, treePix, treeColors);
+  }
+
+  const rockPix = [
+    "................",
+    "................",
+    "................",
+    "................",
+    "................",
+    ".....33333......",
+    "....3222223.....",
+    "...321111123....",
+    "..3211ww11123...",
+    "..31111111113...",
+    ".3311111111133..",
+    ".3333333333333..",
+    "..ooooooooooo..."
+  ];
+  const rockColors = { "1": pal.rock, "2": pal.rock2, "3": pal.rock3, w: "#ece7dc", o: "#2a2824" };
+
+  function drawRock(g, x, y) {
+    blit(g, x, y, rockPix, rockColors);
+  }
+
+  function drawCaveman(g, x, y, dir, frame, moving) {
+    const f = moving ? frame : 0;
+    const bob = moving && (f === 1) ? 1 : 0;
+    const leg = moving ? (f === 0 ? -1 : f === 2 ? 1 : 0) : 0;
+    px(g, x + 4, y + 15, "rgba(20,30,16,0.35)", 8, 1);
+    if (dir === 3) {
+      px(g, x + 5, y + 1 + bob, pal.hair, 6, 5);
+      px(g, x + 4, y + 3 + bob, pal.hair2, 8, 3);
+      px(g, x + 5, y + 6 + bob, pal.fur, 6, 5);
+      px(g, x + 4, y + 7 + bob, pal.fur2, 1, 3);
+      px(g, x + 11, y + 7 + bob, pal.fur2, 1, 3);
+      px(g, x + 5, y + 11, pal.skin2, 2, 3);
+      px(g, x + 9, y + 11, pal.skin2, 2, 3);
+      px(g, x + 5 + (leg < 0 ? -1 : 0), y + 13, pal.fur3, 2, 2);
+      px(g, x + 9 + (leg > 0 ? 1 : 0), y + 13, pal.fur3, 2, 2);
+      return;
+    }
+    px(g, x + 5, y + 2 + bob, pal.hair, 6, 4);
+    px(g, x + 4, y + 3 + bob, pal.hair2, 2, 3);
+    px(g, x + 10, y + 3 + bob, pal.hair2, 2, 3);
+    px(g, x + 6, y + 1 + bob, pal.hair, 4, 2);
+    px(g, x + 5, y + 5 + bob, pal.skin, 6, 4);
+    if (dir === 0) {
+      px(g, x + 6, y + 6 + bob, pal.out);
+      px(g, x + 9, y + 6 + bob, pal.out);
+      px(g, x + 7, y + 8 + bob, pal.skin2, 2, 1);
+    } else if (dir === 2) {
+      px(g, x + 9, y + 6 + bob, pal.out);
+      px(g, x + 10, y + 7 + bob, pal.skin2, 2, 1);
+      px(g, x + 4, y + 4 + bob, pal.hair, 2, 3);
+    } else {
+      px(g, x + 6, y + 6 + bob, pal.out);
+      px(g, x + 4, y + 7 + bob, pal.skin2, 2, 1);
+      px(g, x + 10, y + 4 + bob, pal.hair, 2, 3);
+    }
+    px(g, x + 4, y + 9 + bob, pal.fur, 8, 4);
+    px(g, x + 5, y + 9 + bob, pal.fur2, 6, 1);
+    px(g, x + 4, y + 12, pal.fur3, 8, 1);
+    const arm = moving ? leg : 0;
+    if (dir === 0) {
+      px(g, x + 3, y + 10 + arm, pal.skin, 2, 3);
+      px(g, x + 11, y + 10 - arm, pal.skin, 2, 3);
+    } else if (dir === 2) {
+      px(g, x + 11, y + 10 + arm, pal.skin, 2, 3);
+    } else {
+      px(g, x + 3, y + 10 + arm, pal.skin, 2, 3);
+    }
+    px(g, x + 5, y + 13, pal.skin2, 2, 2);
+    px(g, x + 9, y + 13, pal.skin2, 2, 2);
+    px(g, x + 5 + (dir === 1 ? -leg : leg), y + 14, pal.fur3, 2, 2);
+    px(g, x + 9 - (dir === 1 ? -leg : leg), y + 14, pal.fur3, 2, 2);
+  }
+
+  function drawDino(g, x, y, dir, frame, moving) {
+    const f = moving ? frame : 0;
+    const step = moving ? (f === 0 ? -1 : f === 2 ? 1 : 0) : 0;
+    const flip = dir === 1 ? -1 : 1;
+    const ox = dir === 1 ? x + 15 : x;
+    function r(px0, py, c, w, h) {
+      const xx = flip < 0 ? ox - px0 - (w || 1) + 1 : ox + px0;
+      px(g, xx, y + py, c, w, h);
+    }
+    px(g, x + 3, y + 14, "rgba(20,30,16,0.3)", 10, 1);
+    if (dir === 0 || dir === 3) {
+      r(5, 4, pal.dino2, 6, 7);
+      r(6, 3, pal.dino, 4, 3);
+      r(6, 6, pal.belly, 4, 4);
+      r(7, 2, pal.eye);
+      r(4, 11 + (step < 0 ? 1 : 0), pal.dino2, 2, 3);
+      r(10, 11 + (step > 0 ? 1 : 0), pal.dino2, 2, 3);
+      r(3, 8, pal.dino, 2, 2);
+      r(11, 8, pal.dino, 2, 2);
+      return;
+    }
+    r(1, 8, pal.dino2, 4, 2);
+    r(0, 7, pal.dino, 3, 2);
+    r(3, 6, pal.dino2, 7, 5);
+    r(4, 5, pal.dino, 6, 4);
+    r(5, 8, pal.belly, 4, 2);
+    r(9, 3, pal.dino, 4, 4);
+    r(12, 4, pal.dino2, 3, 2);
+    r(13, 5, pal.dino, 2, 1);
+    r(11, 4, pal.eye);
+    r(12, 4, "#1c140e");
+    r(5, 10 + (step < 0 ? 1 : 0), pal.dino2, 2, 3);
+    r(8, 10 + (step > 0 ? 1 : 0), pal.dino2, 2, 3);
+    r(5, 13, pal.claw, 2, 1);
+    r(8, 13, pal.claw, 2, 1);
+    r(8, 8, pal.dino, 2, 2);
+  }
+
+  function layout() {
+    dpr = window.devicePixelRatio || 1;
+    const cssW = Math.max(1, window.innerWidth);
+    const cssH = Math.max(1, window.innerHeight);
+    canvas.width = Math.max(1, Math.round(cssW * dpr));
+    canvas.height = Math.max(1, Math.round(cssH * dpr));
+    canvas.style.width = cssW + "px";
+    canvas.style.height = cssH + "px";
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    scale = Math.max(2, Math.round(dpr * 2));
+    viewW = canvas.width / scale;
+    viewH = canvas.height / scale;
+  }
+
+  function inputVec() {
+    let x = joyX, y = joyY;
+    if (keys.has("arrowleft") || keys.has("a")) x -= 1;
+    if (keys.has("arrowright") || keys.has("d")) x += 1;
+    if (keys.has("arrowup") || keys.has("w")) y -= 1;
+    if (keys.has("arrowdown") || keys.has("s")) y += 1;
+    const len = Math.hypot(x, y);
+    if (len > 1) { x /= len; y /= len; }
+    return { x, y, len: Math.min(1, len) };
+  }
+
+  function face(body, x, y) {
+    if (Math.abs(x) > Math.abs(y)) body.dir = x < 0 ? 1 : 2;
+    else if (y !== 0) body.dir = y < 0 ? 3 : 0;
+  }
+
+  function update(dt) {
+    const v = inputVec();
+    player.moving = v.len > 0.08;
+    if (player.moving) {
+      face(player, v.x, v.y);
+      const sp = 62;
+      moveBody(player, v.x * sp * dt, v.y * sp * dt, 4, 3);
+      player.anim += dt * 9;
+    } else player.anim = 0;
+
+    dino.timer -= dt;
+    if (dino.timer <= 0) {
+      dino.timer = 0.8 + Math.random() * 2.4;
+      if (Math.random() < 0.28) { dino.vx = 0; dino.vy = 0; }
+      else {
+        const a = Math.random() * Math.PI * 2;
+        dino.vx = Math.cos(a); dino.vy = Math.sin(a);
+      }
+    }
+    dino.moving = Math.hypot(dino.vx, dino.vy) > 0.05;
+    if (dino.moving) {
+      face(dino, dino.vx, dino.vy);
+      const ox = dino.x, oy = dino.y;
+      moveBody(dino, dino.vx * 34 * dt, dino.vy * 34 * dt, 5, 3);
+      if (Math.hypot(dino.x - ox, dino.y - oy) < 0.01) dino.timer = 0;
+      dino.anim += dt * 8;
+    } else dino.anim = 0;
+  }
+
+  function cam() {
+    const mapW = MAP_W * TILE, mapH = MAP_H * TILE;
+    let cx = player.x - viewW / 2;
+    let cy = player.y - viewH / 2;
+    if (mapW <= viewW) cx = (mapW - viewW) / 2;
+    else cx = Math.max(0, Math.min(mapW - viewW, cx));
+    if (mapH <= viewH) cy = (mapH - viewH) / 2;
+    else cy = Math.max(0, Math.min(mapH - viewH, cy));
+    return { x: cx, y: cy };
+  }
+
+  function render() {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = "#1d4a28";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    const camera = cam();
+    const camX = Math.round(camera.x);
+    const camY = Math.round(camera.y);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+    const x0 = Math.max(0, Math.floor(camX / TILE));
+    const y0 = Math.max(0, Math.floor(camY / TILE));
+    const x1 = Math.min(MAP_W - 1, Math.floor((camX + viewW) / TILE));
+    const y1 = Math.min(MAP_H - 1, Math.floor((camY + viewH) / TILE));
+    for (let ty = y0; ty <= y1; ty++) {
+      for (let tx = x0; tx <= x1; tx++) {
+        ctx.drawImage(grass[deco[idx(tx, ty)]], tx * TILE - camX, ty * TILE - camY);
+      }
+    }
+
+    const draws = [];
+    for (const p of props) {
+      const top = p.kind === "tree" ? p.ty * TILE - 1 : p.ty * TILE;
+      if (p.tx < x0 - 1 || p.tx > x1 + 1 || p.ty < y0 - 1 || p.ty > y1 + 2) continue;
+      draws.push({ y: p.ty * TILE + TILE, draw: () => {
+        if (p.kind === "tree") drawTree(ctx, p.tx * TILE - camX, top - camY);
+        else drawRock(ctx, p.tx * TILE - camX, p.ty * TILE - camY);
+      }});
+    }
+    const pFrame = player.moving ? (Math.floor(player.anim) % 3) : 0;
+    const dFrame = dino.moving ? (Math.floor(dino.anim) % 3) : 0;
+    draws.push({ y: player.y, draw: () => drawCaveman(ctx, Math.round(player.x - 8 - camX), Math.round(player.y - 14 - camY), player.dir, pFrame, player.moving) });
+    draws.push({ y: dino.y, draw: () => drawDino(ctx, Math.round(dino.x - 8 - camX), Math.round(dino.y - 12 - camY), dino.dir, dFrame, dino.moving) });
+    draws.sort((a, b) => a.y - b.y);
+    for (const d of draws) d.draw();
+
+    const hint = document.getElementById("hint");
+    hint.style.opacity = performance.now() < hintUntil ? "1" : "0";
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    update(dt);
+    render();
+    requestAnimationFrame(frame);
+  }
+
+  function setStick(e) {
+    const r = pad.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let dx = e.clientX - cx, dy = e.clientY - cy;
+    const max = r.width * 0.34;
+    const len = Math.hypot(dx, dy);
+    if (len > max) { dx = dx / len * max; dy = dy / len * max; }
+    knob.style.transform = "translate(" + dx + "px," + dy + "px)";
+    const mag = Math.min(1, (len || 0) / max);
+    const dead = 0.16;
+    if (mag < dead) { joyX = 0; joyY = 0; }
+    else {
+      const t = (mag - dead) / (1 - dead);
+      const n = Math.hypot(dx, dy) || 1;
+      joyX = dx / n * t; joyY = dy / n * t;
+    }
+  }
+  function endStick(e) {
+    if (stickId !== null && e.pointerId !== stickId) return;
+    stickId = null; joyX = 0; joyY = 0;
+    knob.style.transform = "translate(0,0)";
+  }
+  pad.addEventListener("pointerdown", (e) => {
+    stickId = e.pointerId;
+    pad.setPointerCapture(e.pointerId);
+    setStick(e);
+    e.preventDefault();
+  });
+  pad.addEventListener("pointermove", (e) => { if (e.pointerId === stickId) setStick(e); });
+  pad.addEventListener("pointerup", endStick);
+  pad.addEventListener("pointercancel", endStick);
+
+  window.addEventListener("keydown", (e) => {
+    const k = e.key.toLowerCase();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", "w", "a", "s", "d", " "].includes(k)) e.preventDefault();
+    keys.add(k);
+  });
+  window.addEventListener("keyup", (e) => keys.delete(e.key.toLowerCase()));
+
+  function relayout() { layout(); }
+  window.addEventListener("resize", relayout);
+  window.addEventListener("orientationchange", relayout);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", relayout);
+
+  document.addEventListener("gesturestart", (e) => e.preventDefault());
+  document.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+  let lastTap = 0;
+  document.addEventListener("touchend", (e) => {
+    const now = Date.now();
+    if (now - lastTap < 320) e.preventDefault();
+    lastTap = now;
+  }, { passive: false });
+
+  layout();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
